@@ -15,9 +15,11 @@ spec:
       labels:
         app: transactions
     spec:
+      imagePullSecrets:
+        - name: ghcr-creds
       containers:
         - name: transactions
-          image: transactions:latest
+          image: ghcr.io/lsteer-rrc/module6-part3-lsteer-rrc-transactions:e7e1edff25a8e902bd2cc1376e1639b32b6d1866
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
