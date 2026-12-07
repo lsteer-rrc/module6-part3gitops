@@ -24,9 +24,11 @@ spec:
       labels:
         app: backend
     spec:
+      imagePullSecrets:
+        - name: ghcr-creds
       containers:
         - name: backend
-          image: backend:latest
+          image: ghcr.io/lsteer-rrc/module6-part3-lsteer-rrc/backend:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
