@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syncer
+  labels:
+    app: syncer
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: syncer
+  template:
+    metadata:
+      labels:
+        app: syncer
+    spec:
+      imagePullSecrets:
+        - name: ghcr-creds
+      containers:
+        - name: syncer
+          image: ghcr.io/lsteer-rrc/module6-part3-lsteer-rrc-syncer:567e9abce8797c897ff00faf29065c32fc845a7e
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SRC_URI
+              value: mongodb://mongo:27017
+            - name: SRC_DB
+              value: bank_app
+            - name: DEST_URI
+              value: mongodb://mongo:27017
+            - name: DEST_DB
+              value: transactions_db
+            - name: INTERVAL_SECONDS
+              value: "300"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
